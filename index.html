@@ -105,6 +105,10 @@ footer{text-align:center;color:var(--mu);padding:48px 20px 72px;font-size:14px}
 .sub{color:var(--mu);max-width:640px;margin:-14px 0 28px;font-size:17px}
 .role{font:600 18px var(--hd);color:var(--v);margin:-4px 0 16px}
 .card .tag{margin-bottom:10px}
+.contacto-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:0}
+.contacto-3 .lk{flex-direction:column;justify-content:center;gap:6px;min-height:96px;padding:20px 22px;border-radius:20px;background:var(--card);box-shadow:var(--sh);font:600 18px var(--hd);transition:transform .25s,border-color .25s,opacity .7s}
+.contacto-3 .lk:hover{transform:translateY(-4px);border-color:var(--v)}
+.contacto-3 .lk .soon{font:400 14px var(--bd);word-break:break-all}
 .meta-l{margin:12px 0 0;font-size:14px;color:var(--tx)}
 .meta-l b{display:block;font:600 11px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#load{display:none}.bar i.on{background:var(--v)}}
@@ -193,24 +197,8 @@ footer{text-align:center;color:var(--mu);padding:48px 20px 72px;font-size:14px}
   <!-- CONTACTO -->
   <section id="contacto">
     <div class="rv"><h2>Contacto</h2><p class="sub">¿Tienes una propuesta, una oportunidad o simplemente quieres saludar? Escríbeme y te responderé lo antes posible.</p></div>
-    <div class="grid">
-      <div class="card rv">
-        <h3>Envíame un mensaje</h3>
-        <form @submit.prevent="enviar" novalidate>
-          <label>Nombre<input v-model.trim="f.nombre" autocomplete="name"><span class="err" v-if="e.nombre">{{ e.nombre }}</span></label>
-          <label>Tu correo<input v-model.trim="f.correo" type="email" autocomplete="email"><span class="err" v-if="e.correo">{{ e.correo }}</span></label>
-          <label>Mensaje<textarea v-model.trim="f.msg" rows="4"></textarea><span class="err" v-if="e.msg">{{ e.msg }}</span></label>
-          <button class="btn" type="submit">Enviar mensaje</button>
-          <span class="soon">Al enviarlo se abrirá tu programa de correo con el mensaje ya preparado.</span>
-        </form>
-      </div>
-      <div class="card rv">
-        <h3>Otras vías de contacto</h3>
-        <div class="links">
-          
-          <a v-for="l in redes" :key="l.n" class="lk" :class="{off:!l.url}" :href="l.url||'#'" :target="/^http/.test(l.url)?'_blank':null" rel="noopener"><span>{{ l.n }}</span><span class="soon" v-if="l.t">{{ l.t }}</span><b v-if="!l.url">PRÓXIMAMENTE</b></a>
-        </div>
-      </div>
+    <div class="links contacto-3">
+      <a v-for="l in redes" :key="l.n" class="lk rv" :class="{off:!l.url}" :href="l.url||'#'" :target="/^http/.test(l.url)?'_blank':null" rel="noopener"><span>{{ l.n }}</span><span class="soon" v-if="l.t">{{ l.t }}</span><b v-if="!l.url">PRÓXIMAMENTE</b></a>
     </div>
   </section>
 </main>
@@ -246,7 +234,7 @@ const ESTUDIOS = [
   { t:'DAMvi', centro:'IES Sabadell', actual:true, d:'Ciclo de Desarrollo de Aplicaciones Multiplataforma orientado al entorno de los videojuegos, con formación en programación y diseño.' } ];
 const SKILLS = [ { n:'Java', l:'Básico–Medio', v:3 }, { n:'C#', l:'Básico, pero en mejora', v:2 }, { n:'Unity', l:'En aprendizaje', v:1 } ];
 const HERRAMIENTAS = [ { n:'Visual Studio', d:'Entorno principal de programación.' }, { n:'Unity', d:'Motor de videojuegos que estoy aprendiendo.' }, { n:'Aseprite', d:'Creación de assets, principalmente 2D y pixel art.' } ];
-const REDES = [ { n:'GitHub', url:'https://github.com/XReddEnd' }, { n:'LinkedIn', url:'https://www.linkedin.com/in/lucas-fern%C3%A1ndez-vicente-a30991339/' } , { n:'Correo', url:'mailto:'+YO.correo, t:YO.correo }]; /* pega la URL cuando la tengas */
+const REDES = [ { n:'GitHub', url:'https://github.com/XReddEnd' }, { n:'LinkedIn', url:'https://www.linkedin.com/in/lucas-fern%C3%A1ndez-vicente-a30991339/' } , { n:'Correo', url:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(YO.correo)+'&su='+encodeURIComponent('Contacto desde tu portfolio'), t:YO.correo }]; /* pega la URL cuando la tengas */
 /* PROYECTOS: copia un bloque para añadir otro. Con estado:'publicado' y 'secciones' rellenas se abre su página propia. */
 const PROYECTOS = [
   { id:'ton', nombre:'Tears of Nightmare', estado:'desarrollo' /* cambia a 'publicado' cuando esté listo */, url:'proyectos/ton/index.html', portada:'proyectos/ton/img/portada.png', resumen:'Un alma condenada por error a las profundidades del Infierno debe ascender a través de los siete Pecados Capitales y desafiar a sus guardianes para reclamar su lugar en el Cielo.', tipo:'Boss Rush de acción 2D con dos modos, Modo Normal, con su historia y Modo Hard/Infinito con ranking multijugador.', tecnica:'Pixel art 2D. Programado en C#.',
