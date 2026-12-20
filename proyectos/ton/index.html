@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Tears of Nightmare · Documentación del proyecto</title>
+<meta name="description" content="Documentación y making of de Tears of Nightmare: descripción, desarrollo, problemas y soluciones, planificación, capturas y vídeos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e2d5;--card:#f7f3ea;--tx:#2a2540;--mu:#5c5878;--ln:#d3ccbb;--v:#7c5cff;--c:#ff6b6b;--t:#12b5a3;--sh:0 8px 28px rgba(80,60,160,.10);
+--hd:'Sora',system-ui,sans-serif;--bd:'Inter',system-ui,sans-serif}
+:root[data-theme="dark"]{--bg:#212442;--card:#2d3158;--tx:#f1efff;--mu:#b9b6dc;--ln:#40457a;--v:#a590ff;--c:#ff8a80;--t:#3fd8c6;--sh:0 8px 28px rgba(0,0,0,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--bd);transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0}
+a{color:var(--v)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px;border-radius:6px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--v);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
+main,footer,header.top{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:24px;box-shadow:var(--sh)}
+.btn{display:inline-block;border:2px solid var(--v);cursor:pointer;font:600 15px var(--bd);padding:10px 20px;border-radius:14px;text-decoration:none;color:var(--tx);background:transparent;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(124,92,255,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;font-size:14px}
+.tag{font:600 12px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--c);display:block;margin-bottom:10px}
+.st{display:inline-block;font:600 11px var(--hd);letter-spacing:.1em;padding:5px 10px;border-radius:99px;background:var(--t);color:#06302b}
+
+/* Cabecera */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:22px;padding-bottom:6px}
+.fab{border:1px solid var(--ln);cursor:pointer;width:46px;height:46px;border-radius:14px;background:var(--card);color:var(--tx);box-shadow:var(--sh);font-size:20px;transition:transform .3s}
+.fab:hover{transform:rotate(20deg) scale(1.08)}
+.hero{padding:36px 0 10px}
+.hero h1{font-size:clamp(34px,6vw,60px);margin:10px 0 14px}
+.hero h1 span{background:linear-gradient(120deg,var(--v),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:18px;max-width:640px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.meta dt{font:600 11px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.meta dd{margin:2px 0 0;font-weight:600}
+
+/* Índice */
+nav.indice{position:sticky;top:0;z-index:20;margin:22px -20px 0;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav.indice ul{display:flex;gap:8px;overflow-x:auto;list-style:none;margin:0;padding:2px 0 6px;scrollbar-width:thin}
+nav.indice a{white-space:nowrap;display:block;padding:6px 14px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);text-decoration:none;font-size:14px;font-weight:500;transition:border-color .2s,background .2s}
+nav.indice a:hover,nav.indice a.on{border-color:var(--v);background:color-mix(in srgb,var(--v) 20%,var(--card))}
+
+/* Secciones */
+section.sec{padding:56px 0 8px}
+section.sec h2{font-size:clamp(24px,4vw,34px);margin-bottom:18px}
+section.sec p{max-width:72ch}
+.pend{border:2px dashed var(--ln);border-radius:20px;padding:22px;color:var(--mu);text-align:center}
+.par{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.par h3{font:600 12px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.par p{margin:0 0 14px}
+.fase{display:flex;gap:16px;margin-bottom:14px}
+.fase b{font-family:var(--hd)}
+.fase small{color:var(--mu)}
+.lista{padding-left:1.2rem;max-width:72ch}
+.lista li{margin-bottom:6px}
+
+/* Galería */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.gal figure{margin:0}
+.gal button{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;transition:transform .25s}
+.gal button:hover{transform:translateY(-4px)}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.gal figcaption{color:var(--mu);font-size:14px;margin-top:6px}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);color:#fff}
+dialog.lb::backdrop{background:rgba(15,10,40,.82)}
+dialog.lb img{max-width:100%;max-height:80vh;border-radius:14px;display:block;margin:0 auto}
+dialog.lb p{text-align:center;margin:10px 0 0}
+dialog.lb .cerrar{position:absolute;right:6px;top:-52px}
+
+/* Vídeos */
+.vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.vids figure{margin:0}
+.vids video,.vids iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+.vids figcaption{color:var(--mu);font-size:14px;margin-top:6px}
+
+footer{padding:56px 20px 72px;text-align:center;color:var(--mu);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}canvas{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="btn" href="../../index.html#proyectos">← Volver al portfolio</a>
+</header>
+
+<main id="contenido">
+  <div class="hero rv">
+    <span class="st">EN DESARROLLO</span>
+    <h1><span>Tears of Nightmare</span></h1>
+    <!-- ✏️ Escribe aquí una descripción corta del juego -->
+    <p class="lead">Escribe aquí una descripción corta del juego: de qué trata y qué lo hace especial.</p>
+    <dl class="meta">
+      <!-- ✏️ Cambia fechas y tecnologías -->
+      <div><dt>Inicio</dt><dd>Mes y año</dd></div>
+      <div><dt>Fin</dt><dd>En curso</dd></div>
+      <div><dt>Tecnologías</dt><dd><ul class="chips"><li class="chip">Unity</li><li class="chip">C#</li><li class="chip">Aseprite</li></ul></dd></div>
+    </dl>
+  </div>
+
+  <nav class="indice" aria-label="Índice de la documentación">
+    <ul>
+      <li><a href="#que-es">¿Qué es?</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#desarrollo">Desarrollo</a></li>
+      <li><a href="#problemas">Problemas y soluciones</a></li>
+      <li><a href="#planificacion">Planificación</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec rv" id="que-es">
+    <h2>¿Qué es el juego?</h2>
+    <p>Explica aquí de qué va Tears of Nightmare: género, historia, mecánicas principales y a quién va dirigido.</p>
+  </section>
+
+  <section class="sec rv" id="objetivos">
+    <h2>Objetivos</h2>
+    <ul class="lista">
+      <li>Primer objetivo del proyecto.</li>
+      <li>Segundo objetivo del proyecto.</li>
+    </ul>
+  </section>
+
+  <section class="sec rv" id="desarrollo">
+    <h2>Desarrollo</h2>
+    <p>Cuenta cómo lo has hecho: decisiones de diseño, cómo has programado las mecánicas, cómo has creado el arte y los assets...</p>
+    <!-- Para añadir un subapartado:  <h3>Título</h3><p>Texto</p> -->
+  </section>
+
+  <section class="sec rv" id="problemas">
+    <h2>Problemas encontrados y soluciones</h2>
+    <div class="par">
+      <!-- Copia y pega este bloque por cada problema -->
+      <div class="card">
+        <h3>Problema</h3><p>Qué falló o qué te costó.</p>
+        <h3>Solución</h3><p>Cómo lo resolviste y qué aprendiste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec rv" id="planificacion">
+    <h2>Planificación y temporización</h2>
+    <!-- Copia y pega este bloque por cada fase -->
+    <div class="fase card"><div><b>Fase 1 · Nombre</b><br><small>Fechas</small><p style="margin:6px 0 0">Qué se hizo en esta fase.</p></div></div>
+  </section>
+
+  <section class="sec rv" id="galeria">
+    <h2>Galería</h2>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <section class="sec rv" id="videos">
+    <h2>Vídeos y demos</h2>
+    <div class="vids" id="vids"></div>
+  </section>
+
+  <section class="sec rv" id="resultados">
+    <h2>Resultados</h2>
+    <p>Qué has conseguido: qué funciona, qué has completado y qué queda pendiente.</p>
+  </section>
+
+  <section class="sec rv" id="conclusiones">
+    <h2>Conclusiones y aprendizajes</h2>
+    <p>Qué has aprendido con este proyecto y qué harías distinto.</p>
+  </section>
+</main>
+
+<footer>© <span id="anio"></span> Lucas Fernández Vicente · Documentación de Tears of Nightmare<br><a href="../../index.html#proyectos">← Volver al portfolio</a></footer>
+
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <button class="btn cerrar" type="button" id="lb-x">Cerrar ✕</button>
+  <img id="lb-img" alt=""><p id="lb-pie"></p>
+</dialog>
+
+<script>
+/* ===== DATOS: añade aquí tus imágenes y vídeos (las rutas son relativas a esta carpeta) ===== */
+const GALERIA = [
+  // { src:'img/captura1.png', alt:'Descripción de la imagen para accesibilidad', pie:'Texto que aparece debajo' },
+];
+const VIDEOS = [
+  // Vídeo guardado en la carpeta videos/ (mejor .mp4, menos de 100 MB):
+  // { titulo:'Demo del combate', tipo:'local', src:'videos/demo.mp4' },
+  // Vídeo de YouTube (pon solo el código que va tras "v="):
+  // { titulo:'Making of', tipo:'youtube', id:'XXXXXXXXXXX' },
+];
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const vacio = t => { const d = document.createElement('p'); d.className = 'pend'; d.textContent = t; return d; };
+
+/* Galería + visor ampliado */
+const gal = $('#gal'), lb = $('#lb');
+if (!GALERIA.length) gal.replaceWith(vacio('Las capturas se añadirán cuando el proyecto esté más avanzado.'));
+else GALERIA.forEach(g => {
+  const f = document.createElement('figure'), b = document.createElement('button'), i = document.createElement('img');
+  b.type = 'button'; b.setAttribute('aria-label', 'Ampliar: ' + g.alt);
+  i.src = g.src; i.alt = g.alt; i.loading = 'lazy';
+  b.append(i); f.append(b);
+  if (g.pie) { const c = document.createElement('figcaption'); c.textContent = g.pie; f.append(c); }
+  b.addEventListener('click', () => { $('#lb-img').src = g.src; $('#lb-img').alt = g.alt; $('#lb-pie').textContent = g.pie || g.alt; lb.showModal(); });
+  gal.append(f);
+});
+$('#lb-x').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+/* Vídeos */
+const vids = $('#vids');
+if (!VIDEOS.length) vids.replaceWith(vacio('Las demos en vídeo se añadirán próximamente.'));
+else VIDEOS.forEach(v => {
+  const f = document.createElement('figure'); let el;
+  if (v.tipo === 'youtube') {
+    el = document.createElement('iframe');
+    el.src = 'https://www.youtube-nocookie.com/embed/' + v.id; el.title = v.titulo; el.loading = 'lazy'; el.allowFullscreen = true;
+  } else {
+    el = document.createElement('video'); el.src = v.src; el.controls = true; el.preload = 'metadata'; el.setAttribute('aria-label', v.titulo);
+  }
+  const c = document.createElement('figcaption'); c.textContent = v.titulo;
+  f.append(el, c); vids.append(f);
+});
+
+$('#anio').textContent = new Date().getFullYear();
+
+/* Aparición suave + resaltar apartado actual en el índice */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(n => io.observe(n));
+const enlaces = [...document.querySelectorAll('nav.indice a')];
+const act = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) enlaces.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section.sec').forEach(s => act.observe(s));
+
+/* Partículas discretas */
+(function () {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cv = $('#bg'), cx = cv.getContext('2d'), cols = ['#7c5cff', '#ff6b6b', '#12b5a3']; let W, H, ps = [];
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; ps = Array.from({ length: Math.min(38, Math.floor(W / 30)) }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 3 + Math.random() * 7, vx: (Math.random() - .5) * .25, vy: -.1 - Math.random() * .3, c: cols[Math.floor(Math.random() * 3)] })); }
+  function tick() { cx.clearRect(0, 0, W, H); cx.globalAlpha = .22; ps.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W } cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.s / 2, 0, 7); cx.fill() }); requestAnimationFrame(tick) }
+  addEventListener('resize', size); size(); tick();
+})();
+</script>
+</body>
+</html>
