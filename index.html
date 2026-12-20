@@ -105,6 +105,8 @@ footer{text-align:center;color:var(--mu);padding:48px 20px 72px;font-size:14px}
 .sub{color:var(--mu);max-width:640px;margin:-14px 0 28px;font-size:17px}
 .role{font:600 18px var(--hd);color:var(--v);margin:-4px 0 16px}
 .card .tag{margin-bottom:10px}
+.meta-l{margin:12px 0 0;font-size:14px;color:var(--tx)}
+.meta-l b{display:block;font:600 11px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#load{display:none}.bar i.on{background:var(--v)}}
 </style>
 </head>
@@ -178,9 +180,11 @@ footer{text-align:center;color:var(--mu);padding:48px 20px 72px;font-size:14px}
     <div class="rv"><h2>Proyectos personales</h2><p class="sub">Cada proyecto contará con su propia página: descripción, proceso de desarrollo, problemas y soluciones, resultados y galería.</p></div>
     <div class="grid">
       <button v-for="p in proyectos" :key="p.id" class="card proj rv" @click="abrir(p)">
-        <div class="cover">{{ p.portada ? '' : p.nombre.toUpperCase() }}<img v-if="p.portada" :src="p.portada" :alt="p.nombre" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="cover" style="position:relative"><span style="grid-area:1/1">{{ p.nombre.toUpperCase() }}</span><img v-if="p.portada" :src="p.portada" :alt="p.nombre" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" @error="$event.target.remove()"></div>
         <div class="bd"><span class="st">{{ p.estado==='publicado' ? 'PUBLICADO' : 'EN DESARROLLO' }}</span>
-          <h3>{{ p.nombre }}</h3><p style="color:var(--mu);margin:8px 0 0">{{ p.resumen }}</p></div>
+          <h3>{{ p.nombre }}</h3><p style="color:var(--mu);margin:8px 0 0">{{ p.resumen }}</p>
+          <p class="meta-l" v-if="p.tipo"><b>Tipo de juego</b>{{ p.tipo }}</p>
+          <p class="meta-l" v-if="p.tecnica"><b>Diseño y programación</b>{{ p.tecnica }}</p></div>
       </button>
       <div class="empty rv">Próximamente<br>Nuevos proyectos se irán incorporando a medida que los complete.</div>
     </div>
@@ -245,7 +249,7 @@ const HERRAMIENTAS = [ { n:'Visual Studio', d:'Entorno principal de programació
 const REDES = [ { n:'GitHub', url:'https://github.com/XReddEnd' }, { n:'LinkedIn', url:'https://www.linkedin.com/in/lucas-fern%C3%A1ndez-vicente-a30991339/' } ]; /* pega la URL cuando la tengas */
 /* PROYECTOS: copia un bloque para añadir otro. Con estado:'publicado' y 'secciones' rellenas se abre su página propia. */
 const PROYECTOS = [
-  { id:'ton', nombre:'Tears of Nightmare', estado:'desarrollo' /* cambia a 'publicado' cuando esté listo */, url:'proyectos/ton/index.html', portada:'', resumen:'Proyecto en desarrollo. Próximamente incluirá un making of completo con demostraciones, capturas y la explicación del juego.',
+  { id:'ton', nombre:'Tears of Nightmare', estado:'desarrollo' /* cambia a 'publicado' cuando esté listo */, url:'proyectos/ton/index.html', portada:'proyectos/ton/img/portada.png', resumen:'Un alma condenada por error a las profundidades del Infierno debe ascender a través de los siete Pecados Capitales y desafiar a sus guardianes para reclamar su lugar en el Cielo.', tipo:'Boss rush de acción 2D, con modo Normal y modo Hard/Infinito con ranking.', tecnica:'Pixel art 2D con una ambientación propia para cada pecado. Programado en C#.',
     inicio:'', fin:'', tecnologias:[], galeria:[],
     secciones:[ /* { t:'Objetivos', texto:'...' }, { t:'Problemas y soluciones', texto:'...' }, { t:'Planificación', texto:'...' }, { t:'Resultados', texto:'...' }, { t:'Conclusiones', texto:'...' } */ ] } ];
 /* ===================================================================== */
