@@ -208,7 +208,7 @@ footer{text-align:center;color:var(--mu);padding:48px 20px 72px;font-size:14px}
         <h3>Otras vías de contacto</h3>
         <div class="links">
           
-          <a v-for="l in redes" :key="l.n" class="lk" :class="{off:!l.url}" :href="l.url||'#'" :target="l.url?'_blank':null" rel="noopener"><span>{{ l.n }}</span><b v-if="!l.url">PRÓXIMAMENTE</b></a>
+          <a v-for="l in redes" :key="l.n" class="lk" :class="{off:!l.url}" :href="l.url||'#'" :target="/^http/.test(l.url)?'_blank':null" rel="noopener"><span>{{ l.n }}</span><span class="soon" v-if="l.t">{{ l.t }}</span><b v-if="!l.url">PRÓXIMAMENTE</b></a>
         </div>
       </div>
     </div>
@@ -246,7 +246,7 @@ const ESTUDIOS = [
   { t:'DAMvi', centro:'IES Sabadell', actual:true, d:'Ciclo de Desarrollo de Aplicaciones Multiplataforma orientado al entorno de los videojuegos, con formación en programación y diseño.' } ];
 const SKILLS = [ { n:'Java', l:'Básico–Medio', v:3 }, { n:'C#', l:'Básico, pero en mejora', v:2 }, { n:'Unity', l:'En aprendizaje', v:1 } ];
 const HERRAMIENTAS = [ { n:'Visual Studio', d:'Entorno principal de programación.' }, { n:'Unity', d:'Motor de videojuegos que estoy aprendiendo.' }, { n:'Aseprite', d:'Creación de assets, principalmente 2D y pixel art.' } ];
-const REDES = [ { n:'GitHub', url:'https://github.com/XReddEnd' }, { n:'LinkedIn', url:'https://www.linkedin.com/in/lucas-fern%C3%A1ndez-vicente-a30991339/' } ]; /* pega la URL cuando la tengas */
+const REDES = [ { n:'GitHub', url:'https://github.com/XReddEnd' }, { n:'LinkedIn', url:'https://www.linkedin.com/in/lucas-fern%C3%A1ndez-vicente-a30991339/' } , { n:'Correo', url:'mailto:'+YO.correo, t:YO.correo }]; /* pega la URL cuando la tengas */
 /* PROYECTOS: copia un bloque para añadir otro. Con estado:'publicado' y 'secciones' rellenas se abre su página propia. */
 const PROYECTOS = [
   { id:'ton', nombre:'Tears of Nightmare', estado:'desarrollo' /* cambia a 'publicado' cuando esté listo */, url:'proyectos/ton/index.html', portada:'proyectos/ton/img/portada.png', resumen:'Un alma condenada por error a las profundidades del Infierno debe ascender a través de los siete Pecados Capitales y desafiar a sus guardianes para reclamar su lugar en el Cielo.', tipo:'Boss Rush de acción 2D con dos modos, Modo Normal, con su historia y Modo Hard/Infinito con ranking multijugador.', tecnica:'Pixel art 2D. Programado en C#.',
